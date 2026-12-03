@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ForestQuery: Global Deforestation, 1990–2016</title>
+<style>
+@page { size: A4; margin: 18mm 17mm 18mm; }
+* { box-sizing: border-box; }
+body { font: 10pt/1.48 Arial, sans-serif; color: #23313f; max-width: 190mm; margin: 0 auto; }
+h1 { color: #153b5b; font-size: 24pt; line-height: 1.15; margin: 0 0 8pt; }
+h2 { color: #153b5b; font-size: 16pt; margin: 22pt 0 8pt; border-bottom: 1px solid #d5e0e8; padding-bottom: 4pt; }
+h3 { color: #1d5b78; font-size: 12pt; margin: 15pt 0 6pt; }
+p { margin: 0 0 9pt; }
+table { width: 100%; border-collapse: collapse; margin: 8pt 0 12pt; font-size: 8.5pt; page-break-inside: avoid; }
+th { background: #153b5b; color: #fff; text-align: left; }
+th, td { padding: 5pt 6pt; border: 1px solid #ccd7df; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f2f6f8; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f2f5f7; border-left: 3px solid #4d8199; padding: 8pt; font: 7.5pt/1.35 Consolas, monospace; page-break-inside: avoid; }
+code { font: 0.92em Consolas, monospace; }
+a { color: #1d5b78; text-decoration: none; }
+@media print { h2, h3 { page-break-after: avoid; } p { orphans: 3; widows: 3; } }
+</style></head><body>
+<h1>ForestQuery: Global Deforestation, 1990–2016</h1>
+<p><strong>Executive analysis | Prepared for ForestQuery leadership</strong></p>
+<h2>Executive summary</h2>
+<p>The assessment-era World Bank snapshot records a net global forest-area decline of <strong>1,324,449 km² (3.21%)</strong> between 1990 and 2016. Latin America &amp; Caribbean and Sub-Saharan Africa were the only regions whose forest-area totals and forest-cover percentages both fell. Brazil had the largest absolute national loss, while Togo had the steepest percentage decline. China recorded the largest absolute increase, although this net-area analysis does not identify why forest cover changed.</p>
+<h2>1. Global situation</h2>
+<p>The World Bank snapshot reports <strong>41,282,694.9 km²</strong> of forest worldwide in 1990 and <strong>39,958,245.9 km²</strong> in 2016. The net change was <strong>−1,324,449.0 km²</strong>, equal to a <strong>3.21% decrease</strong> relative to the 1990 total.</p>
+<p>For scale, Peru&#x27;s 2016 land area was <strong>1,279,999.99 km²</strong>. The global forest-area loss was about <strong>44,449 km² greater</strong> than Peru&#x27;s entire land area.</p>
+<h2>2. Regional outlook</h2>
+<p>The share of world land area covered by forest fell from <strong>32.42% in 1990</strong> to <strong>31.38% in 2016</strong>. Latin America &amp; Caribbean had the highest regional forest-cover percentage in both years. Middle East &amp; North Africa had the lowest.</p>
+<table><thead><tr><th>Region</th><th>Forest cover, 1990</th><th>Forest cover, 2016</th><th>Forest-area change, 1990–2016 (km²)</th></tr></thead><tbody>
+<tr><td>World</td><td>32.42%</td><td>31.38%</td><td>−1,324,449.00*</td></tr>
+<tr><td>East Asia &amp; Pacific</td><td>25.78%</td><td>26.36%</td><td>+141,073.55</td></tr>
+<tr><td>Europe &amp; Central Asia</td><td>37.28%</td><td>38.04%</td><td>+238,761.71</td></tr>
+<tr><td>Latin America &amp; Caribbean</td><td>51.03%</td><td>46.16%</td><td>−991,755.91</td></tr>
+<tr><td>Middle East &amp; North Africa</td><td>1.78%</td><td>2.07%</td><td>+32,838.41</td></tr>
+<tr><td>North America</td><td>35.65%</td><td>36.04%</td><td>+66,694.06</td></tr>
+<tr><td>South Asia</td><td>16.51%</td><td>17.51%</td><td>+46,123.39</td></tr>
+<tr><td>Sub-Saharan Africa</td><td>30.67%</td><td>28.79%</td><td>−400,324.28</td></tr>
+</tbody></table>
+<p>\*The World row is the World Bank aggregate. Regional area changes are calculated from the country rows assigned to each region and are shown separately; they are not added to the World aggregate.</p>
+<p>Only <strong>Latin America &amp; Caribbean</strong> and <strong>Sub-Saharan Africa</strong> lost forest area in the regional totals. Their forest-cover shares fell by <strong>4.87 percentage points</strong> and <strong>1.89 percentage points</strong>, respectively. Forest-cover percentages are ratios of summed forest area to summed land area, not averages of country percentages. Following the supplied SQL tables, each sum excludes null values independently; where a country has forest-area data but no land-area data, the numerator and denominator therefore have different coverage. Regional totals should be interpreted with that data limitation in mind.</p>
+<h2>3. Country-level detail</h2>
+<h3>Positive changes</h3>
+<p>China had the largest absolute increase, gaining <strong>527,229.1 km²</strong> of forest area between 1990 and 2016. The United States had the next-largest increase, at <strong>79,200.0 km²</strong>. Among countries with positive baseline forest area, Iceland had the largest percentage increase: <strong>213.66%</strong>, from approximately <strong>161 km²</strong> to <strong>505 km²</strong>. Iceland&#x27;s high percentage reflects its small 1990 baseline; it should not be confused with the largest absolute gain.</p>
+<h3>Largest decreases by area</h3>
+<table><thead><tr><th>Country</th><th>Region</th><th>Change in forest area (km²)</th></tr></thead><tbody>
+<tr><td>Brazil</td><td>Latin America &amp; Caribbean</td><td>−541,510.00</td></tr>
+<tr><td>Indonesia</td><td>East Asia &amp; Pacific</td><td>−282,193.98</td></tr>
+<tr><td>Myanmar</td><td>East Asia &amp; Pacific</td><td>−107,234.00</td></tr>
+<tr><td>Nigeria</td><td>Sub-Saharan Africa</td><td>−106,506.00</td></tr>
+<tr><td>Tanzania</td><td>Sub-Saharan Africa</td><td>−102,320.00</td></tr>
+</tbody></table>
+<h3>Largest decreases by percentage</h3>
+<table><thead><tr><th>Country</th><th>Region</th><th>Change in forest area</th></tr></thead><tbody>
+<tr><td>Togo</td><td>Sub-Saharan Africa</td><td>−75.45%</td></tr>
+<tr><td>Nigeria</td><td>Sub-Saharan Africa</td><td>−61.80%</td></tr>
+<tr><td>Uganda</td><td>Sub-Saharan Africa</td><td>−59.13%</td></tr>
+<tr><td>Mauritania</td><td>Sub-Saharan Africa</td><td>−46.75%</td></tr>
+<tr><td>Honduras</td><td>Latin America &amp; Caribbean</td><td>−45.03%</td></tr>
+</tbody></table>
+<p>Four of the five largest percentage declines were in Sub-Saharan Africa: <strong>Togo, Nigeria, Uganda, and Mauritania</strong>. <strong>Honduras</strong>, in Latin America &amp; Caribbean, was fifth. <strong>Nigeria</strong> was the only country appearing in both the five largest absolute-loss and five largest percentage-loss rankings.</p>
+<h3>2016 forest-cover bands</h3>
+<p>The project brief calls these groups quartiles and defines the top group as countries with more than 75% forest cover. Accordingly, the query uses fixed-width percentage bands—not equal-count statistical quartiles.</p>
+<table><thead><tr><th>Forest-cover band</th><th>Countries in 2016</th></tr></thead><tbody>
+<tr><td>Q1: 25% or less</td><td>85</td></tr>
+<tr><td>Q2: over 25% through 50%</td><td>72</td></tr>
+<tr><td>Q3: over 50% through 75%</td><td>38</td></tr>
+<tr><td>Q4: over 75%</td><td>9</td></tr>
+</tbody></table>
+<p>The largest group was <strong>Q1</strong>, with 85 countries. The nine countries in Q4 were:</p>
+<table><thead><tr><th>Country</th><th>Region</th><th>Forest cover, 2016</th></tr></thead><tbody>
+<tr><td>Suriname</td><td>Latin America &amp; Caribbean</td><td>98.26%</td></tr>
+<tr><td>Micronesia, Fed. Sts.</td><td>East Asia &amp; Pacific</td><td>91.86%</td></tr>
+<tr><td>Gabon</td><td>Sub-Saharan Africa</td><td>90.04%</td></tr>
+<tr><td>Seychelles</td><td>Sub-Saharan Africa</td><td>88.41%</td></tr>
+<tr><td>Palau</td><td>East Asia &amp; Pacific</td><td>87.61%</td></tr>
+<tr><td>American Samoa</td><td>East Asia &amp; Pacific</td><td>87.50%</td></tr>
+<tr><td>Guyana</td><td>Latin America &amp; Caribbean</td><td>83.90%</td></tr>
+<tr><td>Lao PDR</td><td>East Asia &amp; Pacific</td><td>82.11%</td></tr>
+<tr><td>Solomon Islands</td><td>East Asia &amp; Pacific</td><td>77.86%</td></tr>
+</tbody></table>
+<p>The United States had <strong>33.93%</strong> forest cover in 2016. <strong>94 countries</strong> with valid 2016 forest and land-area records had a higher percentage.</p>
+<h2>4. Recommendations</h2>
+<p>1. <strong>Prioritize validation and engagement in Nigeria.</strong> It is the only country in both top-five loss rankings. Confirm current conditions and the drivers behind the net decline with recent national and independent monitoring before committing resources.</p>
+<p>2. <strong>Investigate large absolute losses in Brazil and Indonesia.</strong> Their losses dominate the country-level area ranking. Work with in-country partners to identify where interventions can most effectively prevent further loss and support restoration.</p>
+<p>3. <strong>Coordinate regional research in Sub-Saharan Africa.</strong> Four of the five largest percentage declines are in this region, and its regional forest-cover share fell by 1.89 percentage points. Treat this as a prioritization signal, not proof of a single regional cause.</p>
+<p>4. <strong>Learn from countries with net gains without assuming causation.</strong> China&#x27;s large increase and Iceland&#x27;s high percentage increase are starting points for case studies. Compare policies, land-use histories, and independent evidence before attributing success to any intervention.</p>
+<p>5. <strong>Use newer, higher-resolution evidence for operational decisions.</strong> The analysis ends in 2016 and measures net forest area. It cannot reveal gross tree-cover loss, forest quality, biodiversity impacts, or the causes of change. Update the baseline and validate hotspots before allocating staff or funding.</p>
+<h2>5. Appendix: SQL queries used</h2>
+<p>The complete, executable PostgreSQL script is reproduced below and is also available as <a href="sql/forestquery.sql">`sql/forestquery.sql`</a>. It creates and loads the source tables, creates a <code>forestation</code> view containing every source-table column plus forest-cover percentage, and includes every query used for the results. The country-change analysis self-joins the 1990 and 2016 rows, and its ranked loss query uses <code>ROW_NUMBER()</code> and <code>ABS()</code>.</p>
+<h3>Complete PostgreSQL script</h3>
+<pre><code>-- ForestQuery: deforestation analysis, 1990-2016
+-- Run from the project root against a fresh PostgreSQL database:
+--   psql -d deforestation -f sql/forestquery.sql
+
+CREATE TABLE forest_area (
+    country_code VARCHAR(6) NOT NULL,
+    country_name VARCHAR(100) NOT NULL,
+    year SMALLINT NOT NULL,
+    forest_area_sqkm NUMERIC
+);
+
+CREATE TABLE land_area (
+    country_code VARCHAR(6) NOT NULL,
+    country_name VARCHAR(100) NOT NULL,
+    year SMALLINT NOT NULL,
+    total_area_sq_mi NUMERIC
+);
+
+CREATE TABLE regions (
+    country_name VARCHAR(100) NOT NULL,
+    country_code VARCHAR(6) NOT NULL,
+    region VARCHAR(100),
+    income_group VARCHAR(100)
+);
+
+\copy forest_area FROM &#x27;data/forest_area.csv&#x27; WITH (FORMAT csv, HEADER true, NULL &#x27;&#x27;)
+\copy land_area FROM &#x27;data/land_area.csv&#x27; WITH (FORMAT csv, HEADER true, NULL &#x27;&#x27;)
+\copy regions FROM &#x27;data/regions.csv&#x27; WITH (FORMAT csv, HEADER true, NULL &#x27;&#x27;)
+
+CREATE VIEW forestation AS
+SELECT
+    fa.country_code AS forest_country_code,
+    fa.country_name AS forest_country_name,
+    fa.year AS forest_year,
+    fa.forest_area_sqkm,
+    la.country_code AS land_country_code,
+    la.country_name AS land_country_name,
+    la.year AS land_year,
+    la.total_area_sq_mi,
+    r.country_name AS region_country_name,
+    r.country_code AS region_country_code,
+    r.region,
+    r.income_group,
+    100.0 * fa.forest_area_sqkm
+        / NULLIF(la.total_area_sq_mi * 2.59, 0) AS pct_forest
+FROM forest_area AS fa
+JOIN land_area AS la
+  ON fa.country_code = la.country_code
+ AND fa.year = la.year
+JOIN regions AS r
+  ON fa.country_code = r.country_code;
+
+-- 1. Global forest area, net change, percent change, and Peru comparison.
+WITH world AS (
+    SELECT
+        MAX(forest_area_sqkm) FILTER (WHERE forest_year = 1990) AS forest_1990_sqkm,
+        MAX(forest_area_sqkm) FILTER (WHERE forest_year = 2016) AS forest_2016_sqkm
+    FROM forestation
+    WHERE forest_country_name = &#x27;World&#x27;
+),
+peru AS (
+    SELECT total_area_sq_mi * 2.59 AS land_area_sqkm
+    FROM forestation
+    WHERE forest_country_code = &#x27;PER&#x27;
+      AND forest_year = 2016
+)
+SELECT
+    forest_1990_sqkm,
+    forest_2016_sqkm,
+    forest_2016_sqkm - forest_1990_sqkm AS change_sqkm,
+    ROUND((
+        100.0 * (forest_2016_sqkm - forest_1990_sqkm)
+            / NULLIF(forest_1990_sqkm, 0)
+    )::numeric, 2) AS change_pct,
+    land_area_sqkm AS peru_land_area_2016_sqkm
+FROM world
+CROSS JOIN peru;
+
+-- 2. Forest-cover percentage by region in 1990 and 2016.
+-- The World record is the global aggregate; the other rows are country-based regions.
+SELECT
+    region,
+    ROUND((
+        100.0 * SUM(forest_area_sqkm) FILTER (WHERE forest_year = 1990)
+            / NULLIF(SUM(total_area_sq_mi) FILTER (WHERE forest_year = 1990) * 2.59, 0)
+    )::numeric, 2) AS pct_forest_1990,
+    ROUND((
+        100.0 * SUM(forest_area_sqkm) FILTER (WHERE forest_year = 2016)
+            / NULLIF(SUM(total_area_sq_mi) FILTER (WHERE forest_year = 2016) * 2.59, 0)
+    )::numeric, 2) AS pct_forest_2016
+FROM forestation
+WHERE forest_year IN (1990, 2016)
+GROUP BY region
+ORDER BY region ASC;
+
+-- 3. Regional forest-area and forest-cover changes, 1990 to 2016.
+WITH region_year AS (
+    SELECT
+        region,
+        forest_year AS year,
+        SUM(forest_area_sqkm) AS forest_area_sqkm,
+        SUM(total_area_sq_mi) * 2.59 AS land_area_sqkm
+    FROM forestation
+    WHERE forest_year IN (1990, 2016)
+      AND region &lt;&gt; &#x27;World&#x27;
+    GROUP BY region, forest_year
+),
+region_change AS (
+    SELECT
+        region,
+        MAX(forest_area_sqkm) FILTER (WHERE year = 1990) AS forest_1990_sqkm,
+        MAX(forest_area_sqkm) FILTER (WHERE year = 2016) AS forest_2016_sqkm,
+        MAX(land_area_sqkm) FILTER (WHERE year = 1990) AS land_1990_sqkm,
+        MAX(land_area_sqkm) FILTER (WHERE year = 2016) AS land_2016_sqkm
+    FROM region_year
+    GROUP BY region
+)
+SELECT
+    region,
+    forest_1990_sqkm,
+    forest_2016_sqkm,
+    forest_2016_sqkm - forest_1990_sqkm AS forest_change_sqkm,
+    100.0 * forest_1990_sqkm / NULLIF(land_1990_sqkm, 0) AS pct_forest_1990,
+    100.0 * forest_2016_sqkm / NULLIF(land_2016_sqkm, 0) AS pct_forest_2016
+FROM region_change
+ORDER BY region ASC;
+
+-- 4. Country forest-area changes. The two rankings below share this paired-year cohort.
+CREATE TEMP VIEW country_change AS
+SELECT
+    baseline.forest_country_code AS country_code,
+    baseline.forest_country_name AS country_name,
+    baseline.region,
+    baseline.forest_area_sqkm AS forest_1990_sqkm,
+    latest.forest_area_sqkm AS forest_2016_sqkm
+FROM forestation AS baseline
+JOIN forestation AS latest
+  ON baseline.forest_country_code = latest.forest_country_code
+WHERE baseline.forest_year = 1990
+  AND latest.forest_year = 2016
+  AND baseline.forest_country_code &lt;&gt; &#x27;WLD&#x27;
+  AND baseline.forest_area_sqkm IS NOT NULL
+  AND latest.forest_area_sqkm IS NOT NULL;
+
+-- 4a. Five largest absolute forest-area decreases (negative changes are losses).
+WITH ranked_losses AS (
+    SELECT
+        country_name,
+        region,
+        forest_2016_sqkm - forest_1990_sqkm AS change_sqkm,
+        ABS(forest_2016_sqkm - forest_1990_sqkm) AS forest_area_lost_sqkm,
+        ROW_NUMBER() OVER (
+            ORDER BY ABS(forest_2016_sqkm - forest_1990_sqkm) DESC, country_name ASC
+        ) AS loss_rank
+    FROM country_change
+    WHERE forest_2016_sqkm &lt; forest_1990_sqkm
+)
+SELECT country_name, region, change_sqkm, forest_area_lost_sqkm
+FROM ranked_losses
+WHERE loss_rank &lt;= 5
+ORDER BY loss_rank ASC;
+
+-- 4b. Five largest percentage decreases.
+SELECT
+    country_name,
+    region,
+    ROUND((
+        100.0 * (forest_2016_sqkm - forest_1990_sqkm)
+            / NULLIF(forest_1990_sqkm, 0)
+    )::numeric, 2) AS change_pct
+FROM country_change
+WHERE forest_1990_sqkm &gt; 0
+ORDER BY change_pct ASC
+LIMIT 5;
+
+-- 4c. Five largest absolute and percentage increases (success-story analysis).
+SELECT
+    country_name,
+    region,
+    forest_2016_sqkm - forest_1990_sqkm AS change_sqkm,
+    ROUND((
+        100.0 * (forest_2016_sqkm - forest_1990_sqkm)
+            / NULLIF(forest_1990_sqkm, 0)
+    )::numeric, 2) AS change_pct
+FROM country_change
+ORDER BY change_sqkm DESC
+LIMIT 5;
+
+SELECT
+    country_name,
+    region,
+    forest_2016_sqkm - forest_1990_sqkm AS change_sqkm,
+    ROUND((
+        100.0 * (forest_2016_sqkm - forest_1990_sqkm)
+            / NULLIF(forest_1990_sqkm, 0)
+    )::numeric, 2) AS change_pct
+FROM country_change
+WHERE forest_1990_sqkm &gt; 0
+ORDER BY change_pct DESC
+LIMIT 5;
+
+-- 5. Fixed forest-cover bands for 2016 (the assessment&#x27;s &quot;quartiles&quot;).
+WITH country_2016 AS (
+    SELECT forest_country_code, forest_country_name, region, pct_forest
+    FROM forestation
+    WHERE forest_year = 2016
+      AND forest_country_code &lt;&gt; &#x27;WLD&#x27;
+      AND pct_forest IS NOT NULL
+),
+bands AS (
+    SELECT
+        forest_country_code,
+        forest_country_name,
+        region,
+        pct_forest,
+        CASE
+            WHEN pct_forest &lt;= 25 THEN &#x27;Q1: &lt;=25%&#x27;
+            WHEN pct_forest &lt;= 50 THEN &#x27;Q2: &gt;25-50%&#x27;
+            WHEN pct_forest &lt;= 75 THEN &#x27;Q3: &gt;50-75%&#x27;
+            ELSE &#x27;Q4: &gt;75%&#x27;
+        END AS forest_cover_band
+    FROM country_2016
+)
+SELECT forest_cover_band, COUNT(*) AS country_count
+FROM bands
+GROUP BY forest_cover_band
+ORDER BY forest_cover_band ASC;
+
+-- 5a. All countries above 75% forest cover in 2016.
+SELECT forest_country_name, region, ROUND(pct_forest::numeric, 2) AS pct_forest
+FROM forestation
+WHERE forest_year = 2016
+  AND forest_country_code &lt;&gt; &#x27;WLD&#x27;
+  AND pct_forest &gt; 75
+ORDER BY pct_forest DESC;
+
+-- 5b. Number of eligible countries with greater 2016 forest cover than the United States.
+WITH us AS (
+    SELECT pct_forest
+    FROM forestation
+    WHERE forest_country_code = &#x27;USA&#x27;
+      AND forest_year = 2016
+)
+SELECT COUNT(*) AS countries_above_us
+FROM forestation AS f
+CROSS JOIN us
+WHERE f.forest_year = 2016
+  AND f.forest_country_code &lt;&gt; &#x27;WLD&#x27;
+  AND f.pct_forest &gt; us.pct_forest;</code></pre>
+<h2>Data notes and sources</h2>
+<p>The analysis uses the included historical project CSVs, whose source and scope are documented in <a href="data/SOURCES.md">`data/SOURCES.md`</a>. They represent World Bank indicators for forest area and land area. The snapshot is fixed to reproduce the assessment-era exercise and may differ from revised live data. The factor <strong>1 square mile = 2.59 square kilometres</strong> follows the assignment. Missing values are excluded, not interpreted as zero. Country change rankings use the <strong>203 countries</strong> with valid forest-area values in both endpoint years; 2016 cover bands use <strong>204 countries</strong> with valid forest- and land-area values.</p></body></html>
