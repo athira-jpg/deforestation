@@ -10,11 +10,11 @@ The assessment-era World Bank snapshot records a net global forest-area decline 
 
 The World Bank snapshot reports **41,282,694.9 km²** of forest worldwide in 1990 and **39,958,245.9 km²** in 2016. The net change was **−1,324,449.0 km²**, equal to a **3.21% decrease** relative to the 1990 total.
 
-For scale, Peru's 2016 land area was **1,279,999.99 km²**. The global forest-area loss was about **44,449 km² greater** than Peru's entire land area.
+For scale, the country with 2016 land area closest to (but smaller than) the global loss was **Peru**, at **1,279,999.99 km²**. The global forest-area loss was about **44,449 km² greater** than Peru's entire land area. The accompanying SQL identifies this country by sorting candidate land-area gaps and does not hard-code Peru.
 
 ## 2. Regional outlook
 
-The share of world land area covered by forest fell from **32.42% in 1990** to **31.38% in 2016**. Latin America & Caribbean had the highest regional forest-cover percentage in both years. Middle East & North Africa had the lowest.
+The share of world land area covered by forest fell from **32.42% in 1990** to **31.38% in 2016**. Latin America & Caribbean had the highest regional forest-cover percentage in both years. Middle East & North Africa had the lowest. The regional ranking queries explicitly order each year's percentages from highest to lowest, so the top and bottom regions are directly identifiable from the results.
 
 | Region | Forest cover, 1990 | Forest cover, 2016 | Forest-area change, 1990–2016 (km²) |
 |---|---:|---:|---:|
@@ -96,7 +96,7 @@ The United States had **33.93%** forest cover in 2016. **94 countries** with val
 
 ## 5. Appendix: SQL queries used
 
-The complete, executable PostgreSQL script is reproduced below and is also available as [`sql/forestquery.sql`](sql/forestquery.sql). It creates and loads the source tables, creates a `forestation` view containing every source-table column plus forest-cover percentage, and includes every query used for the results. The country-change analysis self-joins the 1990 and 2016 rows, and its ranked loss query uses `ROW_NUMBER()` and `ABS()`.
+The complete, executable PostgreSQL script is reproduced below and is also available as [`sql/forestquery.sql`](sql/forestquery.sql). It creates and loads the source tables, creates a `forestation` view containing every source-table column plus forest-cover percentage, and includes every query used for the results. The closest-country query dynamically ranks 2016 land areas below the global loss by their remaining gap. Regional queries 2, 2a, and 2b sort by 2016, 2016, and 1990 forest-cover percentages, respectively, in descending order; query 3 sorts regions by 2016 forest cover. The country-change analysis self-joins the 1990 and 2016 rows, and its ranked loss query uses `ROW_NUMBER()` and `ABS()`.
 
 {{include:sql/forestquery.sql}}
 

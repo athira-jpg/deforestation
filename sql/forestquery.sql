@@ -50,19 +50,13 @@ JOIN land_area AS la
 JOIN regions AS r
   ON fa.country_code = r.country_code;
 
--- 1. Global forest area, net change, percent change, and Peru comparison.
+-- 1. Global forest area, net change, and percent change.
 WITH world AS (
     SELECT
         MAX(forest_area_sqkm) FILTER (WHERE forest_year = 1990) AS forest_1990_sqkm,
         MAX(forest_area_sqkm) FILTER (WHERE forest_year = 2016) AS forest_2016_sqkm
     FROM forestation
     WHERE forest_country_name = 'World'
-),
-peru AS (
-    SELECT total_area_sq_mi * 2.59 AS land_area_sqkm
-    FROM forestation
-    WHERE forest_country_code = 'PER'
-      AND forest_year = 2016
 )
 SELECT
     forest_1990_sqkm,
@@ -71,10 +65,31 @@ SELECT
     ROUND((
         100.0 * (forest_2016_sqkm - forest_1990_sqkm)
             / NULLIF(forest_1990_sqkm, 0)
-    )::numeric, 2) AS change_pct,
-    land_area_sqkm AS peru_land_area_2016_sqkm
-FROM world
-CROSS JOIN peru;
+    )::numeric, 2) AS change_pct
+FROM world;
+
+-- 1e. Find the country whose 2016 land area is closest to the global forest loss.
+WITH world AS (
+    SELECT
+        MAX(forest_area_sqkm) FILTER (WHERE forest_year = 1990)
+            - MAX(forest_area_sqkm) FILTER (WHERE forest_year = 2016) AS forest_loss_sqkm
+    FROM forestation
+    WHERE forest_country_name = 'World'
+)
+SELECT
+    f.forest_country_name AS country_name,
+    f.region,
+    f.total_area_sq_mi * 2.59 AS land_area_sqkm,
+    w.forest_loss_sqkm,
+    w.forest_loss_sqkm - (f.total_area_sq_mi * 2.59) AS area_gap_sqkm
+FROM forestation AS f
+CROSS JOIN world AS w
+WHERE f.forest_year = 2016
+  AND f.forest_country_code <> 'WLD'
+  AND f.region <> 'World'
+  AND f.total_area_sq_mi * 2.59 < w.forest_loss_sqkm
+ORDER BY area_gap_sqkm ASC, country_name ASC
+LIMIT 1;
 
 -- 2. Forest-cover percentage by region in 1990 and 2016.
 -- The World record is the global aggregate; the other rows are country-based regions.
@@ -91,7 +106,31 @@ SELECT
 FROM forestation
 WHERE forest_year IN (1990, 2016)
 GROUP BY region
-ORDER BY region ASC;
+ORDER BY pct_forest_2016 DESC, region ASC;
+
+-- 2a. Rank regional forest cover in 2016, highest to lowest.
+SELECT
+    region,
+    ROUND((
+        100.0 * SUM(forest_area_sqkm)
+            / NULLIF(SUM(total_area_sq_mi) * 2.59, 0)
+    )::numeric, 2) AS pct_forest_2016
+FROM forestation
+WHERE forest_year = 2016
+GROUP BY region
+ORDER BY pct_forest_2016 DESC, region ASC;
+
+-- 2b. Rank regional forest cover in 1990, highest to lowest.
+SELECT
+    region,
+    ROUND((
+        100.0 * SUM(forest_area_sqkm)
+            / NULLIF(SUM(total_area_sq_mi) * 2.59, 0)
+    )::numeric, 2) AS pct_forest_1990
+FROM forestation
+WHERE forest_year = 1990
+GROUP BY region
+ORDER BY pct_forest_1990 DESC, region ASC;
 
 -- 3. Regional forest-area and forest-cover changes, 1990 to 2016.
 WITH region_year AS (
@@ -123,7 +162,7 @@ SELECT
     100.0 * forest_1990_sqkm / NULLIF(land_1990_sqkm, 0) AS pct_forest_1990,
     100.0 * forest_2016_sqkm / NULLIF(land_2016_sqkm, 0) AS pct_forest_2016
 FROM region_change
-ORDER BY region ASC;
+ORDER BY pct_forest_2016 DESC, region ASC;
 
 -- 4. Country forest-area changes. The two rankings below share this paired-year cohort.
 CREATE TEMP VIEW country_change AS
